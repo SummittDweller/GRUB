@@ -3,6 +3,7 @@ from app_refs import (
     bookmark_checkbox_ref,
     bookmark_name_ref,
     hold_all_checkbox_ref,
+    remove_from_watch_checkbox_ref,
     timed_pub_checkbox_ref,
     timed_pub_date_ref,
     timed_pub_time_ref,
@@ -1070,6 +1071,70 @@ def hold_listing(driver, handle):
     status_text_ref.current.update()
 
 
+def remove_from_watch(driver, handle):
+    """Remove the listing from watch when a Stop Watching link is present."""
+    if not driver:
+        print("Driver is not initialized. Please run initialize_driver first.")
+        return False
+
+    stop_watching_locators = [
+        # Exact control from listing page markup.
+        (By.ID, "ctl00_ContentBody_CacheDetails_stopWatchBtn"),
+        # Fallbacks for variant IDs/controls.
+        (By.XPATH, "//button[contains(translate(@id,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'stopwatchbtn')]") ,
+        (
+            By.XPATH,
+            "//button[contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'stop watching')]",
+        ),
+        (
+            By.XPATH,
+            "//a[contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'stop watching')]",
+        ),
+        (
+            By.XPATH,
+            "//input[@type='button' or @type='submit'][contains(translate(@value,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'stop watching')]",
+        ),
+        (By.LINK_TEXT, "Stop watching"),
+        (By.PARTIAL_LINK_TEXT, "Stop watching"),
+    ]
+
+    stop_watching_control = None
+    for locator in stop_watching_locators:
+        try:
+            stop_watching_control = WebDriverWait(driver, 2).until(EC.element_to_be_clickable(locator))
+            break
+        except TimeoutException:
+            continue
+        except Exception:
+            continue
+
+    if not stop_watching_control:
+        print("Stop watching link not found on this listing. Skipping Remove from Watch.")
+        return False
+
+    status_text_ref.current.value = "Removing listing from watch..."
+    status_text_ref.current.update()
+
+    driver.execute_script("arguments[0].scrollIntoView(true);", stop_watching_control)
+    time.sleep(0.2)
+
+    try:
+        stop_watching_control.click()
+    except Exception:
+        driver.execute_script("arguments[0].click();", stop_watching_control)
+
+    try:
+        alert = WebDriverWait(driver, 2).until(EC.alert_is_present())
+        print("Remove from watch confirmation alert detected, accepting...")
+        alert.accept()
+    except TimeoutException:
+        pass
+
+    status_text_ref.current.value = "Listing removed from watch."
+    status_text_ref.current.update()
+    return True
+
+
 # Function to set the current page for timed publication
 # -----------------------------------------------------------------------------
 def set_timed_pub(driver, handle, review_tabs):
@@ -1626,6 +1691,14 @@ def go(driver, page):
                 print(f"\n[Listing {listing_number}] Setting listing to hold...")
                 hold_listing(driver, handle)
                 print(f"[Listing {listing_number}] Hold set successfully")
+
+            if remove_from_watch_checkbox_ref.current.value:
+                print(f"\n[Listing {listing_number}] Removing listing from watch when available...")
+                was_removed = remove_from_watch(driver, handle)
+                if was_removed:
+                    print(f"[Listing {listing_number}] Remove from Watch completed")
+                else:
+                    print(f"[Listing {listing_number}] Remove from Watch skipped (no Stop watching link)")
                 
             if timed_pub_checkbox_ref.current.value:
                 print(f"\n[Listing {listing_number}] Setting timed publish...")
@@ -1750,6 +1823,15 @@ def hold_all_checkbox_state(e):
         return True
     else:
         print("Hold all checkbox is unchecked.")
+        return False
+
+
+def remove_from_watch_checkbox_state(e):
+    if remove_from_watch_checkbox_ref.current.value:
+        print("Remove from Watch checkbox is checked!")
+        return True
+    else:
+        print("Remove from Watch checkbox is unchecked.")
         return False
 
 def disable_with_same_message_checkbox_state(e):

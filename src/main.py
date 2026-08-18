@@ -5,6 +5,7 @@ from app_refs import (
     bookmark_checkbox_ref,
     bookmark_name_ref,
     hold_all_checkbox_ref,
+    remove_from_watch_checkbox_ref,
     timed_pub_checkbox_ref,
     timed_pub_date_ref,
     timed_pub_time_ref,
@@ -234,6 +235,13 @@ def main(page: ft.Page):
             ref=hold_all_checkbox_ref,
         )
         page.add(hold_all_checkbox)
+
+        remove_from_watch_checkbox = ft.Checkbox(
+            label="Remove from Watch",
+            value=False,
+            ref=remove_from_watch_checkbox_ref,
+        )
+        page.add(remove_from_watch_checkbox)
 
         def _sync_hold_all_disabled_state():
             timed_selected = bool(timed_pub_checkbox_ref.current and timed_pub_checkbox_ref.current.value)
