@@ -22,12 +22,16 @@ from app_refs import (
     completion_message_ref,
 )
 
+APP_NAME = "GRUB"
+APP_EXPANSION = "Geocaching Review Utility for Bulk Processing"
+APP_VERSION = "1.0"
+
 # Main function to run the Flet app
 # --------------------------------------------------------------------------------
 def main(page: ft.Page):
 
     # Setup the Flet page
-    page.title = "geocaching-review-flet-selenium"
+    page.title = f"{APP_NAME} {APP_VERSION}"
     page.vertical_alignment = ft.MainAxisAlignment.START
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER    
     page.theme_mode = ft.ThemeMode.DARK
@@ -36,8 +40,15 @@ def main(page: ft.Page):
     # Show explanatory text
     page.add(
         ft.Text(
-            "This app demonstrates how to use Flet with Selenium for geocaching review tasks.",
+            f"{APP_NAME} — {APP_EXPANSION}",
             size=20,
+            text_align=ft.TextAlign.CENTER,
+            color=ft.Colors.WHITE,
+            weight=ft.FontWeight.BOLD,
+        ),
+        ft.Text(
+            f"Version {APP_VERSION}",
+            size=14,
             text_align=ft.TextAlign.CENTER,
             color=ft.Colors.WHITE,
         )

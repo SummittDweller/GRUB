@@ -1,6 +1,6 @@
-# geocaching-review-flet-selenium
+# GRUB
 
-A work in progress demonstrating Flet with Selenium for geocaching review tasks.
+**Geocaching Review Utility for Bulk Processing** — Version 1.0
 
 ## Features
 
@@ -146,20 +146,20 @@ I used the `venv` guidance at [https://flet.dev/docs/getting-started/create-flet
 
 ```zsh
 cd ~/GitHub
-mkdir geocaching-review-flet-selenium
-cd geocaching-review-flet-selenium
+mkdir GRUB
+cd GRUB
 python3 -m venv .venv
 source .venv/bin/activate
 pip3 install 'flet[all]'
 pip3 install selenium os dotenv
 pip3 freeze > python-requirements.txt
 flet create
-# Created new empty project directory at https://github.com/SummittDweller/geocaching-review-flet-selenium, then...  
+# Created the GRUB project locally, then...  
 git init
 git add .
 git commit -m "first commit"
 git branch -M main
-git remote add origin https://github.com/SummittDweller/geocaching-review-flet-selenium.git
+git remote add origin https://github.com/SummittDweller/GRUB.git
 git push -u origin main
 ```
 
