@@ -2,6 +2,15 @@
 
 **Geocaching Review Utility for Bulk Processing** — Version 1.0
 
+## Versioning
+
+The build version lives in `pyproject.toml` under `[project]` as
+`version = "1.0"`. The version displayed in the app is currently stored
+separately as `APP_VERSION` in `src/main.py`.
+
+To bump a release, update both values to the same version and update the
+version shown at the top of this README.
+
 ## Features
 
 - **Automated Firefox Setup**: Automatically launches Firefox with your existing profile (including extensions)
@@ -28,6 +37,9 @@ Run the included `run.sh` script which will:
 ```bash
 ./run.sh
 ```
+
+The launcher validates that Apple Silicon Macs use an `arm64` Python virtual
+environment and avoids the system's possibly Intel-only `flet` executable.
 
 If you need to make the script executable:
 ```bash
@@ -174,13 +186,13 @@ See [https://flet-controls-gallery.fly.dev](https://flet-controls-gallery.fly.de
 Run as a desktop app:  
 
 ```
-flet run
+./run.sh
 ```
 
 Run as a web app:  
 
 ```
-flet run --web
+.venv/bin/python -m flet.cli run --web
 ```
 
 For more details on running the app, refer to the [Getting Started Guide](https://flet.dev/docs/getting-started/).
@@ -190,7 +202,7 @@ For more details on running the app, refer to the [Getting Started Guide](https:
 ### Android
 
 ```
-flet build apk -v
+.venv/bin/python -m flet.cli build apk -v
 ```
 
 For more details on building and signing `.apk` or `.aab`, refer to the [Android Packaging Guide](https://flet.dev/docs/publish/android/).
@@ -198,7 +210,7 @@ For more details on building and signing `.apk` or `.aab`, refer to the [Android
 ### iOS
 
 ```
-flet build ipa -v
+.venv/bin/python -m flet.cli build ipa -v
 ```
 
 For more details on building and signing `.ipa`, refer to the [iOS Packaging Guide](https://flet.dev/docs/publish/ios/).
@@ -206,7 +218,7 @@ For more details on building and signing `.ipa`, refer to the [iOS Packaging Gui
 ### macOS
 
 ```
-flet build macos -v
+.venv/bin/python -m flet.cli build macos -v
 ```
 
 For more details on building macOS package, refer to the [macOS Packaging Guide](https://flet.dev/docs/publish/macos/).
@@ -214,7 +226,7 @@ For more details on building macOS package, refer to the [macOS Packaging Guide]
 ### Linux
 
 ```
-flet build linux -v
+.venv/bin/python -m flet.cli build linux -v
 ```
 
 For more details on building Linux package, refer to the [Linux Packaging Guide](https://flet.dev/docs/publish/linux/).
@@ -222,7 +234,7 @@ For more details on building Linux package, refer to the [Linux Packaging Guide]
 ### Windows
 
 ```
-flet build windows -v
+.venv/bin/python -m flet.cli build windows -v
 ```
 
 For more details on building Windows package, refer to the [Windows Packaging Guide](https://flet.dev/docs/publish/windows/).

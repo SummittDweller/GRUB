@@ -1,6 +1,7 @@
 import flet as ft
 import functions as fn
 from datetime import date as dt_date
+from pathlib import Path
 from app_refs import (
     bookmark_checkbox_ref,
     bookmark_name_ref,
@@ -24,7 +25,9 @@ from app_refs import (
 
 APP_NAME = "GRUB"
 APP_EXPANSION = "Geocaching Review Utility for Bulk Processing"
+# Keep in sync with project.version in pyproject.toml.
 APP_VERSION = "1.0"
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 
 # Main function to run the Flet app
 # --------------------------------------------------------------------------------
@@ -39,19 +42,36 @@ def main(page: ft.Page):
 
     # Show explanatory text
     page.add(
-        ft.Text(
-            f"{APP_NAME} — {APP_EXPANSION}",
-            size=20,
-            text_align=ft.TextAlign.CENTER,
-            color=ft.Colors.WHITE,
-            weight=ft.FontWeight.BOLD,
+        ft.Row(
+            controls=[
+                ft.Image(
+                    src="icon.png",
+                    width=96,
+                    height=96,
+                    fit=ft.ImageFit.CONTAIN,
+                ),
+                ft.Column(
+                    controls=[
+                        ft.Text(
+                            f"{APP_NAME} — {APP_EXPANSION}",
+                            size=20,
+                            color=ft.Colors.WHITE,
+                            weight=ft.FontWeight.BOLD,
+                        ),
+                        ft.Text(
+                            f"Version {APP_VERSION}",
+                            size=14,
+                            color=ft.Colors.WHITE,
+                        ),
+                    ],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                    spacing=0,
+                ),
+            ],
+            alignment=ft.MainAxisAlignment.CENTER,
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+            wrap=True,
         ),
-        ft.Text(
-            f"Version {APP_VERSION}",
-            size=14,
-            text_align=ft.TextAlign.CENTER,
-            color=ft.Colors.WHITE,
-        )
     )
 
     env_firefox_profile_path = fn.get_env_value("FIREFOX_PROFILE_PATH", "GEOCACHING_FIREFOX_PROFILE")
@@ -481,4 +501,4 @@ def main(page: ft.Page):
     start_button.on_click = on_start_click
     page.add(start_button)
 
-ft.app(target=main)
+ft.app(target=main, assets_dir=str(ASSETS_DIR))
